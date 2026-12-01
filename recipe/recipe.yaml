@@ -15,7 +15,9 @@ build:
 
 requirements:
   build:
-    - nodejs
+    # Any nodejs works for `npm pack`/`npm install`; the version constraint keeps nodejs from
+    # being a variant key, which would build this noarch package once per pinned nodejs.
+    - nodejs >=20
 
 tests:
   # QuickJS rather than Node: the package is plain JavaScript with no dependencies and no runtime
